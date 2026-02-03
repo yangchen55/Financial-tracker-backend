@@ -1,0 +1,63 @@
+@baseurl = http://localhost:3000
+@apiurl = {{baseurl}}/api/v1
+
+### get request
+GET {{baseurl}}
+
+### signup request
+POST {{apiurl}}/auth/signup
+Content-Type: application/json
+
+{
+    "email" : "test2@gmail.com",
+    "username" : "test",
+    "password" : "password"
+}
+
+### login request
+POST {{apiurl}}/auth/login
+Content-Type: application/json
+
+{
+    "email" : "a@gmail.com",
+    "password" : ""
+}
+
+### User detail request
+GET {{apiurl}}/users
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3QxQGdtYWlsLmNvbSIsImlhdCI6MTc3MDA3NDQ0MSwiZXhwIjoxNzcwMTYwODQxfQ.STfU5O3Oz7-osmZXhZcEwMI62QuKcRF5DHUDAO9UE3Q
+
+### Create Transaction test1
+POST {{apiurl}}/transactions
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFAZ21haWwuY29tIiwiaWF0IjoxNzcwMDg2MjIzLCJleHAiOjE3NzAxNzI2MjN9.HESOzElR9x-jN09JfzUTuLM2uQOpJ6Wx59OtOz1Aav8
+Content-Type: application/json
+
+{
+    "type" : "income",
+    "amount" : 1000,
+    "tDate" : "01-20-2026",
+    "description" : "Salary"
+}
+
+
+
+### Transaction detail request
+GET {{apiurl}}/transactions
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3QxQGdtYWlsLmNvbSIsImlhdCI6MTc2OTk4OTE1OCwiZXhwIjoxNzcwMDc1NTU4fQ.mTpvIMeNG-AaRwrf_gLTvVew7rG9w1PUTMG7DcD0e5M
+
+
+###
+DELETE {{apiurl}}/transactions/parrot
+
+###
+DELETE {{apiurl}}/transactions/parrot?randomvariable=rv&search2=test
+
+
+### update
+PATCH {{apiurl}}/transactions/697fe63b5b95e0ca127fe940
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3QxQGdtYWlsLmNvbSIsImlhdCI6MTc2OTk4OTE1OCwiZXhwIjoxNzcwMDc1NTU4fQ.mTpvIMeNG-AaRwrf_gLTvVew7rG9w1PUTMG7DcD0e5M
+Content-Type: application/json
+
+{
+    "amount" : 3000
+}
